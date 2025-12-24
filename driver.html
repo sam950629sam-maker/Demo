@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>Driver｜配送任務</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+    }
+
+    header {
+      background: #34495e;
+      color: white;
+      padding: 18px 24px;
+      font-size: 20px;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #eee;
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #f0f3f5;
+    }
+
+    .status {
+      font-weight: bold;
+      color: #e67e22;
+    }
+
+    button {
+      padding: 6px 12px;
+      margin-right: 6px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    .success {
+      background: #27ae60;
+    }
+
+    .success:hover {
+      background: #1e8449;
+    }
+
+    .muted {
+      color: #777;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  🚚 司機系統（Driver）－配送任務
+</header>
+
+<main>
+  <h2>今日指派任務</h2>
+
+  <p class="muted">
+    以下為示範任務（假資料，固定顯示）
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Tracking Number</th>
+        <th>目的地</th>
+        <th>目前狀態</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><b>DEMO-0001</b></td>
+        <td>Taipei City</td>
+        <td class="status" id="driverStatus">Awaiting Pickup</td>
+        <td>
+          <button onclick="pickup()">已取貨</button>
+          <button onclick="outForDelivery()">配送中</button>
+          <button class="success" onclick="delivered()">已送達</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="muted">
+    ⚠️ 本頁僅為角色操作展示，不會實際影響倉庫或客戶頁面。
+  </div>
+
+  <div style="margin-top: 30px;">
+    <button onclick="alert('📍 功能展示：地圖導航尚未啟用')">
+      開啟導航
+    </button>
+
+    <button onclick="alert('📞 功能展示：已聯絡客戶（模擬）')">
+      聯絡客戶
+    </button>
+  </div>
+</main>
+
+<script>
+  function pickup() {
+    document.getElementById("driverStatus").textContent = "Picked Up";
+    alert("📦 包裹 DEMO-0001 已取貨");
+  }
+
+  function outForDelivery() {
+    document.getElementById("driverStatus").textContent = "Out for Delivery";
+    alert("🚚 包裹 DEMO-0001 配送中");
+  }
+
+  function delivered() {
+    document.getElementById("driverStatus").textContent = "Delivered";
+    alert("✅ 包裹 DEMO-0001 已成功送達");
+  }
+</script>
+
+</body>
+</html>

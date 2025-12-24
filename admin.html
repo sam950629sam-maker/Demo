@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin｜系統總覽</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f7;
+      margin: 0;
+    }
+
+    header {
+      background: #1f2a36;
+      color: white;
+      padding: 18px 24px;
+      font-size: 20px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 24px;
+    }
+
+    h2 {
+      margin-top: 0;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 8px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .card p {
+      font-size: 28px;
+      margin: 10px 0 0;
+      font-weight: bold;
+    }
+
+    section {
+      background: white;
+      margin-bottom: 30px;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #eee;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #f6f8fa;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      color: white;
+    }
+
+    .ok { background: #27ae60; }
+    .warn { background: #f39c12; }
+    .down { background: #c0392b; }
+
+    button {
+      padding: 10px 16px;
+      margin-right: 10px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  🧑‍💼 管理員後台（Admin Dashboard）
+</header>
+
+<main>
+
+  <!-- 系統總覽 -->
+  <h2>📊 系統概況</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>包裹總數</h3>
+      <p>128</p>
+    </div>
+    <div class="card">
+      <h3>客戶數量</h3>
+      <p>42</p>
+    </div>
+    <div class="card">
+      <h3>車輛數</h3>
+      <p>7</p>
+    </div>
+    <div class="card">
+      <h3>倉庫數</h3>
+      <p>3</p>
+    </div>
+  </div>
+
+  <!-- 包裹狀態 -->
+  <section>
+    <h2>📦 包裹狀態總覽</h2>
+    <table>
+      <tr>
+        <th>狀態</th>
+        <th>數量</th>
+      </tr>
+      <tr>
+        <td>Shipment Created</td>
+        <td>18</td>
+      </tr>
+      <tr>
+        <td>In Transit</td>
+        <td>56</td>
+      </tr>
+      <tr>
+        <td>Out for Delivery</td>
+        <td>32</td>
+      </tr>
+      <tr>
+        <td>Delivered</td>
+        <td>22</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- 倉庫 -->
+  <section>
+    <h2>🏬 倉庫狀態</h2>
+    <table>
+      <tr>
+        <th>倉庫</th>
+        <th>地點</th>
+        <th>容量</th>
+        <th>狀態</th>
+      </tr>
+      <tr>
+        <td>W-001</td>
+        <td>Taipei</td>
+        <td>45 / 50</td>
+        <td><span class="badge ok">ACTIVE</span></td>
+      </tr>
+      <tr>
+        <td>W-002</td>
+        <td>Taichung</td>
+        <td>50 / 50</td>
+        <td><span class="badge warn">FULL</span></td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- 車輛 -->
+  <section>
+    <h2>🚚 車輛狀態</h2>
+    <table>
+      <tr>
+        <th>車輛</th>
+        <th>司機</th>
+        <th>載重</th>
+        <th>狀態</th>
+      </tr>
+      <tr>
+        <td>V-100</td>
+        <td>David</td>
+        <td>120 / 200 kg</td>
+        <td><span class="badge ok">ACTIVE</span></td>
+      </tr>
+      <tr>
+        <td>V-200</td>
+        <td>—</td>
+        <td>0 / 200 kg</td>
+        <td><span class="badge down">MAINTENANCE</span></td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- 系統操作 -->
+  <section>
+    <h2>🔧 系統操作（示範）</h2>
+    <button onclick="alert('🔄 系統資料已重新整理（模擬）')">
+      重新整理資料
+    </button>
+    <button onclick="alert('⚠️ 系統警告：示範訊息')">
+      發送系統警告
+    </button>
+  </section>
+
+</main>
+
+</body>
+</html>

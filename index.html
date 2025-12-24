@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>物流系統 Demo</title>
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:#eef1f4;
+}
+header {
+  background:#1f2d3d;
+  color:white;
+  padding:20px;
+  font-size:22px;
+}
+.grid {
+  max-width:1000px;
+  margin:40px auto;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:24px;
+}
+.card {
+  background:white;
+  padding:24px;
+  border-radius:10px;
+  box-shadow:0 6px 20px rgba(0,0,0,.1);
+}
+a {
+  display:inline-block;
+  margin-top:10px;
+  color:#3498db;
+  text-decoration:none;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<header>📦 物流管理系統 Demo</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>Customer</h2>
+    <p>查詢包裹進度</p>
+    <a href="customer.html">進入 →</a>
+  </div>
+
+  <div class="card">
+    <h2>Customer Service</h2>
+    <p>建立包裹</p>
+    <a href="customer_service.html">進入 →</a>
+  </div>
+
+  <div class="card">
+    <h2>Warehouse</h2>
+    <p>進出倉操作</p>
+    <a href="warehouse.html">進入 →</a>
+  </div>
+
+  <div class="card">
+    <h2>Driver</h2>
+    <p>配送與送達</p>
+    <a href="driver.html">進入 →</a>
+  </div>
+
+  <div class="card">
+    <h2>Admin</h2>
+    <p>總覽系統狀態</p>
+    <a href="admin.html">進入 →</a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Customer Service｜物流系統</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #eef1f4;
+}
+
+/* ===== Header ===== */
+header {
+  background: #1f2d3d;
+  color: white;
+  padding: 18px 28px;
+  font-size: 22px;
+}
+
+/* ===== Layout ===== */
+.container {
+  display: flex;
+  max-width: 1400px;
+  margin: 30px auto;
+  gap: 24px;
+  padding: 0 24px;
+}
+
+/* ===== Sidebar ===== */
+aside {
+  width: 240px;
+  background: #2c3e50;
+  color: #ecf0f1;
+  border-radius: 10px;
+  padding: 20px;
+}
+aside h3 {
+  margin-top: 0;
+  font-size: 18px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+  padding-bottom: 8px;
+}
+aside p {
+  font-size: 14px;
+  opacity: .85;
+}
+
+/* ===== Main ===== */
+main {
+  flex: 1;
+  display: flex;
+  gap: 24px;
+}
+
+/* ===== Cards ===== */
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.08);
+}
+.card h2 {
+  margin-top: 0;
+  font-size: 20px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 6px;
+}
+
+/* ===== Form ===== */
+form {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
+}
+label { font-size: 14px; }
+input, select {
+  padding: 8px;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.full { grid-column: 1 / -1; }
+
+button {
+  padding: 12px;
+  background: #3498db;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover { background: #2980b9; }
+
+/* ===== Package List ===== */
+.list {
+  margin-top: 16px;
+}
+.item {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+.tracking {
+  font-weight: bold;
+  color: #2c3e50;
+}
+.small {
+  color: #777;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  📦 物流管理系統｜Customer Service
+</header>
+
+<div class="container">
+
+  <aside>
+    <h3>角色</h3>
+    <p>Customer Service</p>
+    <h3>功能</h3>
+    <p>• 建立包裹<br>• 產生 Tracking<br>• 初始事件</p>
+  </aside>
+
+  <main>
+
+    <!-- 建立包裹 -->
+    <div class="card" style="flex:1">
+      <h2>建立新包裹</h2>
+
+      <form id="form">
+        <div>
+          <label>客戶 ID</label>
+          <input id="customerId" required>
+        </div>
+        <div>
+          <label>重量 (kg)</label>
+          <input id="weight" type="number" step="0.1" required>
+        </div>
+        <div>
+          <label>距離 (km)</label>
+          <input id="distance" type="number" required>
+        </div>
+        <div>
+          <label>服務類型</label>
+          <select id="serviceType">
+            <option>Standard</option>
+            <option>Overnight</option>
+          </select>
+        </div>
+        <div class="full">
+          <label>描述</label>
+          <input id="desc" placeholder="展示用資料">
+        </div>
+        <div class="full">
+          <button type="submit">📦 建立包裹</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 已建立包裹 -->
+    <div class="card" style="width:380px">
+      <h2>已建立包裹</h2>
+      <div class="list" id="list">
+        <div class="small">尚無包裹</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script>
+const form = document.getElementById("form");
+const list = document.getElementById("list");
+
+function render() {
+  if (DataStore.packages.length === 0) {
+    list.innerHTML = '<div class="small">尚無包裹</div>';
+    return;
+  }
+
+  list.innerHTML = "";
+  DataStore.packages.slice().reverse().forEach(p => {
+    list.innerHTML += `
+      <div class="item">
+        <div class="tracking">${p.trackingNumber}</div>
+        <div class="small">${p.customerId} · ${p.serviceType}</div>
+      </div>
+    `;
+  });
+}
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+
+  const pkg = addPackage({
+    customerId: customerId.value,
+    weight: +weight.value,
+    distance: +distance.value,
+    serviceType: serviceType.value,
+    description: desc.value
+  });
+
+  addTrackingEvent({
+    trackingNumber: pkg.trackingNumber,
+    status: "Shipment Created",
+    location: "Customer Service"
+  });
+
+  form.reset();
+  render();
+});
+
+render();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+/* ===== 基本 Reset ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", "Microsoft JhengHei", sans-serif;
+}
+
+/* ===== 整體背景 ===== */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1f2933, #111827);
+  color: #e5e7eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== 主容器 ===== */
+.container {
+  width: 90%;
+  max-width: 960px;
+  background: rgba(17, 24, 39, 0.92);
+  border-radius: 16px;
+  padding: 40px 48px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* ===== Header ===== */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  color: #9ca3af;
+  line-height: 1.5;
+}
+
+/* ===== 角色列表（重點） ===== */
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+/* ===== 卡片 ===== */
+.role-card {
+  background: #0f172a;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 20px 28px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.role-card h2 {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.role-card p {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  text-align: right;
+  line-height: 1.4;
+}
+
+/* ===== Hover 效果 ===== */
+.role-card:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.15);
+}
+
+/* ===== Admin 特殊樣式 ===== */
+.role-card.admin {
+  border-color: #dc2626;
+}
+
+.role-card.admin:hover {
+  border-color: #f87171;
+  box-shadow: 0 10px 30px rgba(248, 113, 113, 0.25);
+}
+
+/* ===== Footer ===== */
+footer {
+  margin-top: 36px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
